@@ -74,3 +74,16 @@ document.querySelectorAll('a.video[data-yt]').forEach(a => {
     im.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } });
   });
 })();
+
+// 右上の「カテゴリ」ボタン: どのページからでも、大 → 中 → 小 のカテゴリへ行ける。今いる大カテゴリを開いた状態で出す
+(() => {
+  const btn = document.querySelector('.menu-btn'), dlg = document.getElementById('menu');
+  if (!btn || !dlg || !dlg.showModal) return;
+  const cur = document.body.dataset.big;
+  btn.addEventListener('click', () => {
+    dlg.querySelectorAll('details').forEach(d => { d.open = d.dataset.big === cur; });
+    dlg.showModal(); dlg.scrollTo(0, 0);
+  });
+  dlg.querySelector('.menu-close').addEventListener('click', () => dlg.close());
+  dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
+})();

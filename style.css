@@ -243,22 +243,22 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
   .top{padding:12px 14px}
   .brand small{display:none}
   .aisle{display:block;height:auto;min-height:0;padding-top:0}
-  .panel{display:grid;grid-template-columns:1fr 40%;align-items:center;min-height:19svh;padding:0 0 0 20px}
-  .panel:first-child{padding-top:54px}
+  .panel{display:grid;grid-template-columns:1fr 34%;align-items:center;min-height:clamp(86px,11.5svh,112px);padding:0 0 0 20px;scroll-margin-top:56px}
+  .panel:first-child{padding-top:50px;scroll-margin-top:0}
   .panel-open span{display:none}
   .panel.is-open .tagline{position:static;grid-column:1/-1;width:auto;font-size:14px;margin:4px 20px 0 0}
-  .panel h2{position:static;text-align:left;opacity:1;filter:none;font-size:clamp(24px,7.4vw,40px);margin:0;inset:auto}
-  .panel .en{position:absolute;left:20px;right:auto;bottom:10px;font-size:10px}
-  .hero{position:static;translate:none;width:100%;max-width:190px;justify-self:end;margin:8px 6px 8px 0}
+  .panel h2{position:static;text-align:left;opacity:1;filter:none;font-size:clamp(24px,7.2vw,36px);margin:0 0 8px;inset:auto}
+  .panel .en{position:absolute;left:20px;right:auto;bottom:6px;font-size:9.5px}
+  .hero{position:static;translate:none;width:100%;max-width:104px;justify-self:end;margin:6px 16px 6px 0}
   .panel:hover .hero{width:100%}
   .hero.icons{width:62%;max-width:120px;grid-template-columns:1fr 1fr;gap:8%;margin-right:16px}
-  .aisle.has-open .panel:not(.is-open) h2{writing-mode:horizontal-tb;inset:auto;width:auto;font-size:clamp(24px,7.4vw,40px);opacity:1;margin:0}
+  .aisle.has-open .panel:not(.is-open) h2{writing-mode:horizontal-tb;inset:auto;width:auto;font-size:clamp(24px,7.2vw,36px);opacity:1;margin:0 0 8px}
   .aisle.has-open .panel:not(.is-open) .hero,.aisle.has-open .panel:not(.is-open) .en{opacity:1}
   .panel.is-open{grid-template-columns:1fr 38%;padding-bottom:22px}
   .panel.is-open h2{inset:auto;font-size:clamp(30px,9.4vw,52px);white-space:normal}
   .aisle.has-open .panel h2 br{display:inline}
   .aisle.has-open .panel h2 i{display:none}
-  .panel.is-open .hero{translate:none;rotate:5deg;width:100%}
+  .panel.is-open .hero{translate:none;rotate:5deg;width:100%;max-width:150px}
   .receipt{position:static;grid-column:1/-1;width:calc(100% - 20px);max-height:none;margin:10px 0 0;rotate:-1.2deg;translate:0 0;display:none}
   .panel.is-open .receipt{display:block;animation:print .6s var(--ease)}
   @keyframes print{from{clip-path:inset(0 0 100% 0);transform:translateY(-14px)}to{clip-path:inset(0);transform:none}}
@@ -332,3 +332,90 @@ dialog.zoom button{position:fixed;top:12px;right:12px;z-index:1;width:44px;heigh
 @media (max-width: 380px) { .travel-topics section > div { grid-template-columns: 1fr; } }
 
 .card>img.article-cover{object-fit:contain;background:#faf7f0}
+
+/* ══════════ 2026-11-30 作り直し: カテゴリ3段（大 → 中 → 小）と右上のメニュー ══════════ */
+i{font-style:normal}
+
+/* ── 右上の「カテゴリ」ボタン（どのページでも出る）とメニュー ── */
+.menu-btn{position:fixed;top:12px;right:14px;z-index:40;display:flex;align-items:center;gap:8px;font-weight:700;font-size:13px;letter-spacing:.06em;background:var(--ink);color:var(--paper);padding:10px 15px 10px 13px;border-radius:999px;box-shadow:0 2px 0 rgba(0,0,0,.25),0 0 0 2px var(--paper)}
+.menu-btn .bars{width:16px;height:12px;background:linear-gradient(currentColor 0 0) top/100% 2px no-repeat,linear-gradient(currentColor 0 0) center/100% 2px no-repeat,linear-gradient(currentColor 0 0) bottom/100% 2px no-repeat}
+dialog.menu{border:0;padding:0;inset:0;margin:0 0 0 auto;width:min(430px,100vw);height:100dvh;max-width:none;max-height:none;background:var(--cream);color:var(--ink);overflow:auto;overscroll-behavior:contain}
+dialog.menu::backdrop{background:rgba(20,12,8,.55)}
+dialog.menu[open]{animation:menu-in .35s var(--ease)}
+@keyframes menu-in{from{translate:100% 0}to{translate:0 0}}
+.menu-head{position:sticky;top:0;z-index:2;display:flex;justify-content:space-between;align-items:center;padding:12px 14px 12px 18px;background:var(--ink);color:var(--cream)}
+.menu-head b{font-family:var(--f-latin);font-weight:400;letter-spacing:.16em;font-size:19px}
+.menu-close{width:40px;height:40px;border-radius:50%;background:var(--cream);color:var(--ink);font-size:21px;line-height:1}
+.menu-home{display:block;padding:14px 18px;font-weight:700;font-size:14.5px;text-decoration:none;border-bottom:1px solid var(--line)}
+dialog.menu details{background:var(--bg);color:var(--fg);border-bottom:3px solid var(--cream)}
+dialog.menu summary{display:grid;grid-template-columns:40px 1fr auto 18px;gap:12px;align-items:center;padding:13px 16px;cursor:pointer;list-style:none}
+dialog.menu summary::-webkit-details-marker{display:none}
+dialog.menu summary img{width:40px;height:40px;object-fit:contain}
+dialog.menu summary b{font-family:var(--f-display);font-weight:400;font-size:23px;line-height:1.2}
+dialog.menu summary i,.menu-mid .mm i{font-family:var(--f-mono);font-size:12px;opacity:.8;white-space:nowrap}
+dialog.menu summary::after{content:"＋";font-weight:700;font-size:16px}
+dialog.menu details[open] summary::after{content:"－"}
+.menu-in{background:var(--paper);color:var(--ink);padding:14px 16px 20px;display:grid;gap:16px}
+.menu-all{justify-self:start;font-weight:700;font-size:13.5px;text-decoration:none;border-bottom:2px solid currentColor}
+.menu-mid .mm{display:flex;justify-content:space-between;align-items:baseline;gap:10px;text-decoration:none;padding:0 0 6px;border-bottom:1.5px dashed #999}
+.menu-mid .mm b{font-size:17px}
+.menu-mid p{display:flex;flex-wrap:wrap;gap:7px;margin:9px 0 0}
+.menu-mid p a{font-size:13px;font-weight:700;text-decoration:none;padding:6px 12px;border-radius:999px;box-shadow:inset 0 0 0 1.5px var(--ink)}
+.menu-mid p a:hover,.menu-mid .mm:hover b{background:var(--ink);color:var(--cream)}
+
+/* ── トップ: パネルを開くと中カテゴリの札が出る ── */
+.mids{position:absolute;z-index:4;left:clamp(16px,5vw,80px);top:27svh;width:min(620px,54%);display:grid;grid-template-columns:1fr 1fr;gap:10px;opacity:0;visibility:hidden;translate:-40px 0;transition:translate .8s var(--ease) .15s,opacity .4s .25s,visibility 0s .25s}
+.panel.is-open .mids{opacity:1;visibility:visible;translate:0 0}
+.mids a{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:2px 10px;align-items:center;text-decoration:none;background:var(--paper);color:var(--ink);border-radius:14px;padding:11px 12px;box-shadow:0 3px 0 rgba(0,0,0,.16);transition:translate .2s}
+.mids a:hover{translate:0 -3px}
+.tile-icon{grid-row:1/span 2;display:grid;place-items:center;width:44px;height:44px;border-radius:11px;background:var(--bg)}
+.tile-icon img{width:36px;height:36px;object-fit:contain}
+.mids b{font-family:var(--f-display);font-weight:400;font-size:18px;line-height:1.25}
+.mids i,.tile i{font-family:var(--f-mono);font-size:11.5px;white-space:nowrap;opacity:.75}
+.tile-desc{grid-column:2/-1;font-size:12px;line-height:1.45;font-weight:500;opacity:.85}
+.mids a.all{grid-column:1/-1;display:block;text-align:center;font-weight:700;font-size:13.5px;background:var(--fg);color:var(--bg);padding:12px}
+
+/* ── カテゴリのページ: 中カテゴリの札（大のページ）・小カテゴリの札（中のページ）── */
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px;padding-top:30px}
+.tile{display:block;background:var(--paper);color:var(--ink);border:2px solid var(--ink);border-radius:16px;box-shadow:4px 4px 0 var(--ink);overflow:hidden;text-decoration:none}
+.tile-head{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:2px 12px;align-items:center;padding:14px 16px;text-decoration:none;background:var(--bg);color:var(--fg)}
+.tile-head .tile-icon{width:52px;height:52px;background:var(--paper);border-radius:13px}
+.tile-head .tile-icon img{width:44px;height:44px}
+.tile-head b{font-family:var(--f-display);font-weight:400;font-size:22px;line-height:1.2}
+.tile-head .tile-desc{font-size:12.5px}
+.tile-chips{display:flex;flex-wrap:wrap;gap:7px;margin:0;padding:13px 14px 15px}
+.tile-chips a{font-weight:700;font-size:13.5px;text-decoration:none;padding:7px 13px;border-radius:999px;box-shadow:inset 0 0 0 2px var(--ink)}
+.tile-chips a:hover{background:var(--ink);color:var(--cream)}
+.tile-chips a i{margin-left:6px;opacity:.6}
+.tiles.small{grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
+.tiles.small .tile{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;align-items:baseline;padding:15px 16px;background:var(--bg);color:var(--fg);border-color:var(--fg);box-shadow:4px 4px 0 var(--fg);transition:translate .15s,box-shadow .15s}
+.tiles.small .tile:hover{translate:2px 2px;box-shadow:2px 2px 0 var(--fg)}
+.tiles.small .tile b{font-family:var(--f-display);font-weight:400;font-size:20px;line-height:1.25}
+.tiles.small .tile-desc{grid-column:1/-1;font-size:13px}
+.s-head.s-sub h1{font-size:clamp(34px,7.4vw,76px)}
+.latest .sec-h{margin-top:0}
+.tiles+.latest{padding-top:44px}
+.chips-wrap{padding-top:26px}
+.chips-wrap .chips{margin:0}
+.chips-wrap+.latest{padding-top:26px}
+
+@media (max-width:899px){
+  .menu-btn{top:10px;right:12px;font-size:12.5px;padding:9px 13px 9px 12px}
+  .mids{position:static;grid-column:1/-1;width:auto;display:none;opacity:1;visibility:visible;translate:none;margin:12px 20px 0 0;gap:8px}
+  .panel.is-open .mids{display:grid;animation:print .6s var(--ease)}
+  .mids a{grid-template-columns:36px minmax(0,1fr);padding:9px 10px;gap:0 8px}
+  .mids .tile-icon{width:36px;height:36px;border-radius:9px}
+  .mids .tile-icon img{width:30px;height:30px}
+  .mids b{font-size:15.5px}
+  .mids i{grid-column:2}
+  .mids .tile-desc{grid-column:1/-1;font-size:11px;margin-top:5px}
+  .mids a.all{grid-template-columns:1fr}
+  .close{top:10px}
+  .panel:first-child .close{top:58px}
+  .tiles{grid-template-columns:1fr;gap:12px;padding-top:22px}
+  .tiles.small{grid-template-columns:1fr 1fr;gap:10px}
+  .tiles.small .tile{grid-template-columns:1fr;padding:12px 13px;box-shadow:3px 3px 0 var(--fg)}
+  .tiles.small .tile b{font-size:17px}
+  .tiles.small .tile-desc{font-size:11.5px;line-height:1.5}
+  .a-head.s-head{padding-bottom:30px}
+}
