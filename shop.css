@@ -245,7 +245,9 @@
 .ways small{font-size:13px;font-weight:700;color:var(--sub)}
 .ways .bigw{font-size:19px;color:var(--k1)}
 .ways span:not(.bigw span){font-size:13.5px;line-height:1.75}
-.ways .s-ad{margin-top:4px;text-align:left;font-size:11px;font-weight:400}
+.ways .s-ad{margin:0;text-align:right;font-size:11px;font-weight:400}
+.ways .w-go{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:8px;align-self:end}
+.ways .w-go b{flex:none;white-space:nowrap;font-size:14px;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:2px;text-decoration-color:var(--k1)}
 .ways em{margin-top:5px;padding:7px 11px;border-radius:8px;background:#FFF3C9;font-size:12.5px;line-height:1.65}
 
 /* 1年のセール */
@@ -276,6 +278,14 @@
 .top5 li:last-child{border:0}
 .top5 li>b{font-size:14px;color:var(--fg)}
 .top5 small{display:block;font-size:12px;color:var(--sub)}
+/* 公式の写真つき（スマホは写真を左・パソコンは5枚ならべる） */
+.top5 .im{grid-template-columns:132px minmax(0,1fr);gap:14px;align-items:center;padding:12px 0}
+.top5 .im .bn-i{margin:0}
+.top5 .im b{display:inline-block;padding:2px 10px;background:var(--fg);color:var(--bg);border-radius:99px;font-size:12.5px;line-height:1.6}
+.top5 .im span{display:block;margin-top:6px;font-size:14.5px;font-weight:700;line-height:1.6}
+.top5 .im a{color:inherit;text-underline-offset:3px}
+.top5 .im small{font-weight:400}
+.top5>.bn-l{padding:2px 0 6px}
 .shop .pick-t{margin:0}
 .pick-t th:first-child{width:33%}
 .s-sec>.wrap>.go{margin-top:16px}
@@ -290,6 +300,9 @@
 .shop .cards{padding-top:14px}
 
 @media (min-width:700px){
+  .top5.im ol{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 18px}
+  .top5.im .im{display:block;padding:10px 0;border:0;text-align:center}
+  .top5.im .im .bn-i{margin:0 auto 10px}
   .deals,.ticks{grid-template-columns:1fr 1fr;gap:18px}
   .daily{grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
   .bn-side{display:grid;grid-template-columns:minmax(0,1fr) 304px;gap:26px;align-items:start}
@@ -305,6 +318,7 @@
   .pk{grid-template-columns:1fr 1fr;gap:18px}
 }
 @media (min-width:900px){
+  .top5.im ol{grid-template-columns:repeat(5,minmax(0,1fr))}
   .shop .s-upd{grid-column:1}
   .s-sec{padding-top:56px}
   .calbox{grid-template-columns:minmax(0,1fr) 316px;gap:18px;align-items:start}

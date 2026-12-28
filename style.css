@@ -525,3 +525,6 @@ a.bn-i img{width:100%;height:auto}
   .shopbox{padding:24px 28px 26px}
   .shopbox .s-all{display:inline-block;padding:11px 28px}
 }
+/* 細いスマホで、絵が「お得まとめ」の字に重なるのを防ぐ（2026-12-28） */
+@media (max-width:374px){.shops b{font-size:16px}.shops .hero{right:6px;width:50px}}
+@media (max-width:343px){.shops b{font-size:15px}.shops .hero{width:40px}}
