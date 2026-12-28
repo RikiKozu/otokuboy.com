@@ -3,7 +3,8 @@
 .shop{--k1:#C93A1E;--k2:#1F6BC4;--k3:#0B7D5C;--k4:#7A4BC9;--amber:#F2A600}
 .k-sale{--k:var(--k1)}.k-point{--k:var(--k2)}.k-coupon{--k:var(--k3)}.k-deadline{--k:var(--ink)}
 .shop .s-upd{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:3px 12px;align-items:center;margin-top:12px;font-size:12px;line-height:1.6}
-.shop p,.shop li,.shop td,.s-upd span{text-wrap:pretty}      /* 最後の行に1〜2文字だけ残さない */
+.shop p,.shop li,.shop td,.shop dd,.s-upd span{text-wrap:pretty}      /* 最後の行に1〜2文字だけ残さない */
+.shop .bigw{text-wrap:balance}
 .s-upd b{padding:2px 11px;border-radius:999px;background:var(--fg);color:var(--bg);font-weight:700}
 .s-top{padding-top:14px}
 .s-tabs{display:grid;grid-template-columns:1fr 1fr;padding:4px;border-radius:999px;background:var(--line)}
@@ -71,6 +72,17 @@
 .gd b{grid-column:1/3;font-size:14px;line-height:1.45}
 .gd a span{font-size:13px;font-weight:700;line-height:1.5;color:var(--fg);text-wrap:balance}
 .gd .sh{padding:0 9px;font-size:12px}
+/* スマホ: 買う物のボタンを並べ、押した物だけを下に出す（shop.js が gd-tabs を足す） */
+.gd-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px}
+.gd-tabs button{display:grid;place-content:center;min-height:52px;padding:6px 4px;border:1px solid var(--edge);border-radius:12px;background:#fff;color:var(--ink);font:700 14px/1.35 var(--f-body);cursor:pointer}
+.gd-tabs button small{font-size:11.5px;font-weight:600;color:var(--sub)}
+.gd-tabs button[aria-expanded=true]{background:var(--fg);border-color:var(--fg);color:var(--bg)}
+.gd-tabs button[aria-expanded=true] small{color:inherit}
+.gd.fold>div:not(.on){display:none}
+.gd.fold>div{grid-template-columns:1fr}
+.gd.fold h3{display:none}
+.todo-m{display:block;width:100%;margin-top:10px;padding:11px;border:1px solid var(--edge);border-radius:999px;background:var(--paper);font:700 14.5px/1.5 var(--f-body);color:var(--ink);cursor:pointer}
+.todo li.rest{display:none}
 @media(min-width:900px){.gd{display:block;columns:2;column-gap:16px}.gd>div{break-inside:avoid;margin-bottom:12px}}
 .gd .st{font-style:normal;justify-self:end}
 .gd a:hover b{text-decoration:underline}
@@ -92,6 +104,28 @@
 .tips-h{margin:13px 0 4px;font-size:13px;font-weight:700}
 .tips{margin:0;padding-left:1.2em;font-size:13.5px;line-height:1.8}
 .tips li+li{margin-top:5px}
+
+/* 公式の画像（土台は style.css の .bn）。カードの上に1枚・ならべて流す列・文の横 */
+.deal>.bn{margin:0 -16px 12px;padding:4px 0 10px;border-bottom:1px solid var(--line)}
+.dl-t{display:flex;flex-direction:column;flex:1}
+.dl-t>.go{margin-top:auto;padding-top:12px}
+.deal.wide.pic>.bn{margin:2px 0 12px;padding:0;border:0}
+.bns{display:flex;gap:10px;margin:0 -18px;padding:2px 18px 12px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:thin;scrollbar-color:var(--edge) transparent}
+.bns .bn{flex:0 0 322px;padding:8px 0 13px;background:var(--paper);border:1px solid var(--edge);border-radius:14px;scroll-snap-align:center}
+.bns .bn-i{min-height:304px}
+.bns figcaption{display:grid;gap:1px;padding:7px 16px 0;line-height:1.55}
+.bns figcaption b{font-size:15.5px}
+.bns figcaption span{font-size:13px;color:#4b3d33}
+.bns.one{overflow:visible}
+.bns.one .bn{flex:1}
+.day-b{margin-top:30px}
+.day-h{margin:0 0 10px;line-height:1.6}
+.day-h b{display:block;font-size:17px}
+.day-h small{font-size:12.5px;color:var(--sub)}
+.day-b .daily{margin-top:4px}
+.bn-side .bn{margin-top:12px}
+.mon .bn-s{width:max-content;margin-top:8px}
+.mon .bn-s .bn-l{padding:2px 0 0}
 
 /* 毎日かわる公式ページ */
 .daily{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:22px}
@@ -211,6 +245,7 @@
 .ways small{font-size:13px;font-weight:700;color:var(--sub)}
 .ways .bigw{font-size:19px;color:var(--k1)}
 .ways span:not(.bigw span){font-size:13.5px;line-height:1.75}
+.ways .s-ad{margin-top:4px;text-align:left;font-size:11px;font-weight:400}
 .ways em{margin-top:5px;padding:7px 11px;border-radius:8px;background:#FFF3C9;font-size:12.5px;line-height:1.65}
 
 /* 1年のセール */
@@ -256,7 +291,10 @@
 
 @media (min-width:700px){
   .deals,.ticks{grid-template-columns:1fr 1fr;gap:18px}
-  .daily{grid-template-columns:repeat(4,1fr);gap:12px}
+  .daily{grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+  .bn-side{display:grid;grid-template-columns:minmax(0,1fr) 304px;gap:26px;align-items:start}
+  .bn-side .bn{margin-top:4px}
+  .bn-side .checks-s{grid-template-columns:1fr}
   .todo{grid-template-columns:1fr 1fr;gap:14px}
   .ways{grid-template-columns:repeat(2,1fr);gap:14px}
   .s-tabs{max-width:360px}
@@ -275,6 +313,17 @@
   .wk{grid-template-rows:minmax(50px,auto) repeat(var(--n),22px)}
   .ev{height:22px;line-height:22px}
   .deal{padding:18px 20px 20px}
+  .deal>.bn{margin:-2px -20px 14px}
+  .deal.wide.pic{grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);grid-template-rows:auto;align-items:center}
+  .deal.wide.pic>.bn{margin:0;padding:0;border:0}
+  .day-b .daily{margin-top:16px}
+  .day-b.one{display:grid;grid-template-columns:322px minmax(0,1fr);gap:0 18px}
+  .day-b.one .day-h{grid-column:1/-1}
+  .day-b.one .bns{margin:0;padding:0}
+  .day-b.one .daily{grid-template-columns:1fr 1fr;grid-auto-rows:1fr;margin:0}
+  .day-b.one .daily a{align-content:center;padding:14px 20px}
+  .day-b.one .daily b{font-size:18px}
+  .day-b.one .daily span{font-size:13.5px}
   .deal.wide{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto 1fr;gap:0 30px;padding:22px 26px 24px}
   .deal.wide .dl-b{grid-column:2;grid-row:1/3}
   .deal.wide .bigw{font-size:32px}
@@ -299,6 +348,10 @@
   .faq summary{font-size:16.5px}
 }
 @media (prefers-reduced-motion:no-preference){html:has(.shop){scroll-behavior:smooth}}
+@media (min-width:1012px){      /* 300px の絵が3枚ならぶ幅 */
+  .bns:not(.one){display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:0;padding:0;overflow:visible}
+  .bns figcaption{text-align:center}
+}
 @media (min-width:1080px){
   .deals.three,.ways{grid-template-columns:repeat(3,1fr)}
 }

@@ -31,6 +31,24 @@
   main.querySelectorAll('.gd > div').forEach(b => { if (!b.querySelector('a')) b.remove(); });      // 買う物から選ぶ: 空になった行
   main.querySelectorAll('.deals,.ticks,.gd').forEach(b => { if (!b.children.length) b.closest('.s-sec').hidden = true; });
 
+  // 買う物から選ぶ: スマホでは、ボタンを並べて、押した物だけを下に出す（全部ならべると2画面ぶんになるので）
+  const small = matchMedia('(max-width:899px)').matches, gd = main.querySelector('.gd');
+  if (small && gd && gd.children.length > 3) {
+    const rows = [...gd.children], tabs = document.createElement('div');
+    tabs.className = 'gd-tabs';
+    rows.forEach((r, n) => {
+      const b = document.createElement('button');
+      b.type = 'button'; b.innerHTML = `${r.querySelector('h3').innerHTML}<small>${r.querySelectorAll('a').length}つ</small>`;
+      r.id = r.id || 'gd-' + n; b.setAttribute('aria-expanded', 'false'); b.setAttribute('aria-controls', r.id);
+      b.addEventListener('click', () => {
+        const on = b.getAttribute('aria-expanded') !== 'true';
+        [...tabs.children].forEach((x, k) => { const y = on && k === n; x.setAttribute('aria-expanded', y); rows[k].classList.toggle('on', y); });
+      });
+      tabs.append(b);
+    });
+    gd.before(tabs); gd.classList.add('fold');
+  }
+
   // いまやること: 期間のものだけ出す。毎月の日は、いちばん近い1回だけ。すんだ印はこの端末に覚える
   const box = main.querySelector('.todo'), KEY = 'ob-todo-' + slug;
   if (box) {
@@ -60,6 +78,15 @@
       });
     });
     draw();
+    // スマホでは、はじめの3つだけ出す
+    const open = [...box.children].filter(li => !li.hidden && !li.classList.contains('done')), rest = open.slice(3);
+    if (small && rest.length > 1) {
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'todo-m'; b.textContent = `ほかの${rest.length}つを見る`;
+      rest.forEach(li => li.classList.add('rest'));
+      b.addEventListener('click', () => { rest.forEach(li => li.classList.remove('rest')); b.remove(); });
+      box.after(b);
+    }
   }
 
   // カレンダー: 日を選ぶと、その日にあることを出す

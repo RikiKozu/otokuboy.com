@@ -64,6 +64,29 @@ document.querySelectorAll('.cards[data-page]').forEach(box => {
   draw();
 });
 
+// 公式の画像（バナー）。楽天の管理画面が出したタグを <noscript> にそのまま置いてあるので、画面に近づいたら1文字も変えずに差しこむ（はじめに全部を読みこまないため）。
+// 出ないとき（広告を消す設定など）は、公式のページへのふつうのリンクに替える。終わった物（data-z）は、読者の時計で消す
+document.querySelectorAll('[data-z]').forEach(e => { if (Date.now() > Date.parse(e.dataset.z)) e.remove(); });
+(() => {
+  const put = box => {
+    const n = box.querySelector('noscript');
+    if (!n) return;
+    const tag = n.textContent;
+    n.remove(); box.insertAdjacentHTML('beforeend', tag);
+    const im = box.querySelector('img');
+    const off = () => { const a = document.createElement('a'); a.href = box.dataset.to; a.rel = 'noopener'; a.target = '_blank'; a.textContent = '公式ページを見る'; box.replaceChildren(a); box.classList.add('off'); };
+    im ? im.addEventListener('error', off) : off();
+  };
+  const all = [...document.querySelectorAll('.bn-i')].filter(b => b.querySelector('noscript'));
+  if (!window.IntersectionObserver) { all.forEach(put); return; }
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return;
+    const next = e.target.closest('.bn').nextElementSibling, b = next && next.matches('.bn') && next.querySelector('.bn-i');
+    [e.target, b].forEach(x => { if (x) { io.unobserve(x); put(x); } });      // 横に流す列は、次の1枚も用意しておく
+  }), {rootMargin: '700px 0px'});
+  all.forEach(b => io.observe(b));
+})();
+
 // 記事の動画: 押すとその場で YouTube を再生する（押すまで YouTube には接続しない）
 document.querySelectorAll('a.video[data-yt]').forEach(a => {
   a.addEventListener('click', e => {
