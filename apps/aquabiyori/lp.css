@@ -50,6 +50,7 @@ main.doc{padding-top:84px;max-width:760px}
 .doc h2::after{display:none}
 .doc dt{font-weight:900;margin-top:14px}
 .doc dd{color:var(--sub)}
+.doc ul{margin:10px 0;padding-left:1.3em}.doc li{margin:4px 0}.doc p+p{margin-top:12px}
 
 footer{border-top:1px solid var(--line);padding:24px max(16px,calc((100% - 1060px)/2)) calc(env(safe-area-inset-bottom,0px) + 24px);font-size:13px;color:var(--sub)}
 footer div{display:flex;flex-wrap:wrap;gap:8px 20px}
